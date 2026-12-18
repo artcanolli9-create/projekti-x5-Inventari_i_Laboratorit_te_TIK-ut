@@ -1,103 +1,174 @@
- GGLab – Gjin Gazulli Lab
+# GGLab – Gjin Gazulli Lab
 
- 1. Përshkrimi i projektit
+**Sistemi për menaxhimin e inventarit të laboratorit të TIK-ut**
 
-GGLab është një aplikacion web për menaxhimin e inventarit të laboratorëve të TIK-ut në shkollën Gjin Gazulli. Aplikacioni synon të lehtësojë regjistrimin, organizimin dhe përcjelljen e pajisjeve teknologjike, si dhe menaxhimin e raportimeve për pajisjet e dëmtuara dhe kërkesave për pajisje të reja.
+## 1. Përshkrimi i projektit
 
- 2. Qëllimi i projektit
+GGLab është një aplikacion web për menaxhimin e inventarit të laboratorit të TIK-ut në SHME „Gjin Gazulli“ në Prishtinë.
 
-Qëllimi kryesor i këtij projekti është krijimi i një sistemi që mundëson:
-- Menaxhimin e pajisjeve të laboratorit.
-- Organizimin e pajisjeve sipas kategorive.
-- Kërkimin dhe filtrimin e pajisjeve.
-- Përcjelljen e gjendjes së pajisjeve.
-- Raportimin e pajisjeve të dëmtuara.
-- Dërgimin dhe menaxhimin e kërkesave për pajisje.
-- Shfaqjen e statistikave të inventarit.
+Qëllimi i këtij aplikacioni është të lehtësojë regjistrimin, organizimin dhe përcjelljen e pajisjeve të laboratorit, si dhe menaxhimin e raportimeve për pajisjet e dëmtuara dhe kërkesave për pajisje të reja.
 
- 3. Teknologjitë e përdorura
+Aplikacioni është zhvilluar për tri kategori përdoruesish: administratorin, mësimdhënësin dhe drejtorin.
 
-Në zhvillimin e projektit janë përdorur:
+## 2. Funksionet e aplikacionit
 
-- **HTML5** – Për strukturën e aplikacionit.
-- **CSS3** – Për dizajnimin dhe paraqitjen vizuale.
-- **JavaScript** – Për funksionalitetet dhe ndërveprimin me përdoruesin.
-- **LocalStorage** – Për ruajtjen e të dhënave në shfletues.
-- **MySQL** – Për modelimin e databazës në pjesën e dizajnimit të projektit.
+Aplikacioni përmban këto funksione kryesore:
 
- 4. Funksionalitetet kryesore
+- **Dashboard:** Shfaq statistikat dhe pasqyrën e përgjithshme të inventarit.
+- **Menaxhimi i inventarit:** Regjistrimi, shfaqja, ndryshimi dhe fshirja e pajisjeve.
+- **Kategoritë:** Organizimi i pajisjeve sipas kategorive.
+- **Raportimet:** Dërgimi dhe përcjellja e raportimeve për pajisjet e dëmtuara.
+- **Kërkesat:** Dërgimi dhe menaxhimi i kërkesave për pajisje.
+- **Menaxhimi i përdoruesve:** Krijimi dhe administrimi i llogarive.
+- **Kërkimi dhe filtrimi:** Gjetja e pajisjeve sipas emrit, kategorisë dhe statusit.
+- **Statistikat:** Paraqitja grafike e të dhënave përmes grafikëve.
 
- Menaxhimi i pajisjeve
-- Shtimi i pajisjeve të reja.
-- Ndryshimi i të dhënave të pajisjeve.
-- Fshirja e pajisjeve.
-- Kërkimi dhe filtrimi sipas kategorisë dhe gjendjes.
+## 3. Rolet e përdoruesve
 
- Menaxhimi i kategorive
-- Shtimi i kategorive.
-- Organizimi i pajisjeve sipas kategorive.
-- Fshirja e kategorive që nuk kanë pajisje të lidhura.
+### Administratori (Admin)
 
- Raportimet
-- Raportimi i pajisjeve të dëmtuara.
-- Përcjellja e statusit të raportimeve.
-- Shënimi i raportimeve si të zgjidhura.
+- Menaxhon inventarin dhe kategoritë.
+- Shton dhe menaxhon përdoruesit.
+- Menaxhon raportimet dhe kërkesat.
+- Ka qasje në të gjitha funksionet administrative.
 
- Kërkesat për pajisje
-- Dërgimi i kërkesave për pajisje.
-- Përcjellja e statusit të kërkesave.
-- Aprovimi ose refuzimi i kërkesave.
+### Mësimdhënësi
 
- Menaxhimi i përdoruesve
-- Regjistrimi i përdoruesve.
-- Përcaktimi i roleve.
-- Fshirja e përdoruesve.
+- Shikon dhe kërkon pajisjet në inventar.
+- Dërgon raportime për pajisjet e dëmtuara.
+- Dërgon kërkesa për pajisje.
 
- Statistikat
-- Numri i përgjithshëm i pajisjeve.
-- Numri i pajisjeve në përdorim.
-- Numri i pajisjeve të dëmtuara.
+### Drejtori
 
- 5. Struktura e projektit
+- Shikon inventarin dhe statistikat.
+- Përcjell raportimet dhe kërkesat.
+- Ka rol mbikëqyrës.
 
+## 4. Teknologjitë e përdorura
+
+| Teknologjia  | Përdorimi                                    |
+| ------------ | -------------------------------------------- |
+| HTML5        | Struktura e aplikacionit                     |
+| CSS3         | Dizajnimi dhe paraqitja vizuale              |
+| JavaScript   | Funksionalitetet dhe manipulimi i të dhënave |
+| Chart.js     | Krijimi i grafikëve dhe statistikave         |
+| localStorage | Ruajtja e të dhënave në shfletues            |
+| MySQL        | Projektimi i bazës së të dhënave             |
+| GitHub       | Ruajtja dhe publikimi i projektit            |
+| GitHub Pages | Publikimi i aplikacionit në internet         |
+
+**Shënim:** Versioni aktual i aplikacionit përdor `localStorage` për ruajtjen e të dhënave. Baza e të dhënave MySQL është pjesë e projektimit dhe dokumentimit të projektit, jo e lidhur drejtpërdrejt me aplikacionin online.
+
+## 5. Struktura e projektit
+
+```text
 GGLab/
 │
 ├── index.html
+├── login.html
 │
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   └── login.css
 │
 ├── js/
-│   └── app.js
+│   ├── app.js
+│   └── login.js
 │
 ├── docs/
+│   ├── 1_Bazat/
+│   ├── 2_Dizajni/
+│   ├── 3_Testimi/
+│   └── 4_Publikimi/
 │
-├── README.md
 ├── LICENSE
-└── .gitignore
+├── .gitignore
+└── README.md
 ```
 
-## 6. Ruajtja e të dhënave
+## 6. Hapat që ndoqa gjatë programimit
 
-Aplikacioni përdor LocalStorage për ruajtjen e të dhënave në shfletues. Kjo mundëson që të dhënat të mbeten të ruajtura edhe pas rifreskimit të faqes.
+Gjatë zhvillimit të GGLab ndoqa këta hapa:
 
-Modelimi i databazës MySQL është pjesë e dokumentacionit të projektit dhe nuk është i lidhur drejtpërdrejt me versionin aktual të aplikacionit.
+1. Planifikova funksionet kryesore dhe përcaktova rolet e përdoruesve.
+2. Krijova strukturën e aplikacionit me HTML.
+3. Dizajnova pamjen e aplikacionit me CSS.
+4. Programova funksionalitetet me JavaScript.
+5. Krijova vargje objektesh për ruajtjen dhe organizimin e të dhënave.
+6. Programova formularët për shtimin e pajisjeve, kategorive, përdoruesve, raportimeve dhe kërkesave.
+7. Shtova funksionet për kërkim, filtrim, ndryshim dhe fshirje të të dhënave.
+8. Implementova ruajtjen e të dhënave përmes localStorage.
+9. Krijova statistikat dhe grafikët me Chart.js.
+10. Testova funksionet dhe rregullova gabimet gjatë zhvillimit.
 
-## 7. Si të ekzekutohet projekti
+### Mjetet që përdora
 
-1. Shkarkoni ose klononi repository-n e projektit.
-2. Hapni folderin e projektit në Visual Studio Code.
-3. Hapni skedarin `index.html` në shfletues.
-4. Përdorni aplikacionin për menaxhimin e inventarit.
+- Visual Studio Code – për shkrimin dhe organizimin e kodit.
+- Google Chrome – për testimin e aplikacionit.
+- GitHub – për ruajtjen dhe publikimin e projektit.
+- GitHub Pages – për publikimin online.
+- diagrams.net (draw\.io) – për krijimin e diagrameve.
 
-## 8. Zhvilluesi
+## 7. Si hapet aplikacioni?
+
+### Hapja në kompjuter
+
+1. Shkarko ose klono repository-n e projektit.
+2. Hape folderin e projektit në Visual Studio Code.
+3. Hap skedarin `index.html` përmes Live Server ose shfletuesit.
+
+### Hapja online
+
+Aplikacioni është publikuar përmes GitHub Pages.
+
+**Lidhja:**
+[https://artcanolli9-create.github.io/projekti-x5-Inventari_i_Laboratorit_te_TIK-ut/](https://artcanolli9-create.github.io/projekti-x5-Inventari_i_Laboratorit_te_TIK-ut/)
+
+## 8. Pamjet e aplikacionit
+
+Në këtë pjesë vendosen fotografitë e aplikacionit:
+
+- Pamja e faqes së kyçjes.
+- Pamja e Dashboard-it.
+- Pamja e inventarit.
+- Pamja e raportimeve.
+- Pamja e kërkesave.
+
+Fotografitë vendosen në folderin `docs/4_Publikimi/screenshots/`.
+
+## 9. Përdorimi i inteligjencës artificiale (IA)
+
+Gjatë zhvillimit të projektit kam përdorur ChatGPT si ndihmë në:
+
+- Sqarimin e koncepteve të HTML, CSS dhe JavaScript.
+- Identifikimin dhe rregullimin e gabimeve në kod.
+- Përmirësimin e disa funksionaliteteve të aplikacionit.
+- Organizimin dhe përgatitjen e dokumentacionit.
+
+Kodet dhe ndryshimet i kam shqyrtuar dhe përshtatur gjatë zhvillimit të projektit.
+
+## 10. Autori
 
 **Art Canolli**
 
-Shkolla: Gjin Gazulli
+SHME „Gjin Gazulli“, Prishtinë
+Drejtimi: Zhvillues i Aplikacioneve Softuerike
+Klasa: X-5
+Viti shkollor: 2026/2027
 
-Drejtimi: Zhvillim i softuerit
+## 11. Licenca
 
-## 9. Statusi i projektit
+Projekti GGLab publikohet nën licencën MIT.
 
-Projekti është në zhvillim dhe përfshin fazat e analizimit, dizajnimit, programimit, testimit dhe publikimit të aplikacionit.
+Kjo licencë lejon përdorimin, kopjimin, ndryshimin dhe shpërndarjen e kodit, duke respektuar kushtet e licencës.
+
+Detajet gjenden në skedarin `LICENSE`.
+
+## 12. Materialet e jashtme dhe licencat
+
+| Materiali                | Përdorimi             | Licenca                                                     |
+| ------------------------ | --------------------- | ----------------------------------------------------------- |
+| Chart.js                 | Krijimi i grafikëve   | MIT                                                         |
+| HTML, CSS dhe JavaScript | Teknologjitë bazë     | Standarde të hapura web                                     |
+| Fotografi të projektit   | Pamjet e aplikacionit | Të realizuara nga autori, nëse përdoren fotografi personale |
+
