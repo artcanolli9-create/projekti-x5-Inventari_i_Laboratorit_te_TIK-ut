@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T20:00:00.000Z" version="24.7.17">
+  <diagram id="gglab-architecture" name="GGLab Arkitektura">
+    <mxGraphModel dx="900" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="u" value="PËRDORUESIT&#xa;Admin | Mësimdhënësi | Drejtori" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf2ff;strokeColor=#2563eb;fontStyle=1;fontSize=16;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="70" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="f" value="FRONTEND&#xa;HTML | CSS | JavaScript" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf2ff;strokeColor=#2563eb;fontStyle=1;fontSize=16;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="250" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="l" value="LOGJIKA E APLIKACIONIT&#xa;JavaScript në Browser" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e8f8f1;strokeColor=#10b981;fontStyle=1;fontSize=16;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="430" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="d" value="RUAJTJA E TË DHËNAVE&#xa;localStorage (ruajtje lokale në shfletues)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7df;strokeColor=#d69e18;fontStyle=1;fontSize=16;spacing=12;" vertex="1" parent="1">
+          <mxGeometry x="100" y="610" width="600" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="n1" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="u" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n2" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="f" target="l"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="n3" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="l" target="d"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="Shënim: Ky version nuk përdor backend tradicional ose server Node.js.&#xa;Databaza MySQL projektohet dhe demonstrohet veçmas për detyrën e databazës." style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="80" y="770" width="640" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="footer" value="GGLab – Gjin Gazulli Lab" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="100" y="880" width="600" height="40" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
