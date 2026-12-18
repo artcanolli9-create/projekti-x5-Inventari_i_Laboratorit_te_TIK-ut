@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGLab - Gjin Gazulli Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/app.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>GGLab</h1>
+            <p>Gjin Gazulli Lab</p>
+        </div>
+
+        <div class="user-info">
+            <div class="user-details">
+                <span id="userName">Përdoruesi</span>
+                <small id="userRole">Admin</small>
+            </div>
+            <button id="logoutBtn">Dil</button>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <aside>
+            <div class="sidebar-title">MENYJA KRYESORE</div>
+
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" id="menuDashboard" class="active">▦ Ballina</a></li>
+                    <li><a href="#inventory" id="menuInventory">▤ Inventari</a></li>
+                    <li><a href="#categories" id="menuCategories">▧ Kategoritë</a></li>
+                    <li><a href="#reports" id="menuReports">▨ Raportimet</a></li>
+                    <li><a href="#requests" id="menuRequests">▣ Kërkesat</a></li>
+                    <li><a href="#users" id="menuUsers">♙ Përdoruesit</a></li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                GGLab · Gjin Gazulli
+            </div>
+        </aside>
+
+        <main>
+
+            <section id="dashboard" class="active">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">PANELI KRYESOR</p>
+                        <h2>Dashboard Analitik</h2>
+                        <p class="subtitle">Pasqyra e përgjithshme e laboratorit të TIK-ut.</p>
+                    </div>
+                </div>
+
+                <div class="statistics">
+
+                    <div class="stat-box blue">
+                        <div class="stat-icon">▤</div>
+                        <h3>Pajisje gjithsej</h3>
+                        <p id="totalDevices">0</p>
+                        <small>Inventari total</small>
+                    </div>
+
+                    <div class="stat-box green">
+                        <div class="stat-icon">✓</div>
+                        <h3>Në përdorim</h3>
+                        <p id="activeDevices">0</p>
+                        <small>Pajisje funksionale</small>
+                    </div>
+
+                    <div class="stat-box red">
+                        <div class="stat-icon">!</div>
+                        <h3>Të dëmtuara</h3>
+                        <p id="damagedDevices">0</p>
+                        <small>Pajisje që kërkojnë kontroll</small>
+                    </div>
+
+                    <div class="stat-box orange">
+                        <div class="stat-icon">↗</div>
+                        <h3>Jashtë përdorimit</h3>
+                        <p id="inactiveDevices">0</p>
+                        <small>Pajisje joaktive</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Statusi i pajisjeve</h3>
+                                <p>Shpërndarja sipas gjendjes</p>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Pajisjet sipas kategorisë</h3>
+                                <p>Numri i pajisjeve në secilën kategori</p>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Raportimet</h3>
+                                <p>Gjendja e raportimeve të dëmtimeve</p>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="reportChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Kërkesat</h3>
+                                <p>Gjendja e kërkesave për pajisje</p>
+                            </div>
+                        </div>
+                        <div class="chart-area">
+                            <canvas id="requestChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel recent-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Pajisjet e fundit</h3>
+                            <p>Pajisjet e regjistruara në inventar</p>
+                        </div>
+                        <button type="button" class="secondary-btn" id="dashboardInventoryBtn">
+                            Shiko inventarin
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Emri</th>
+                                    <th>Kategoria</th>
+                                    <th>Numri serik</th>
+                                    <th>Statusi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentDevicesTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="inventory">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MENAXHIMI</p>
+                        <h2>Inventari i pajisjeve</h2>
+                        <p class="subtitle">Shiko, kërko dhe filtro pajisjet e laboratorit.</p>
+                    </div>
+                </div>
+
+                <div class="filter-panel">
+                    <input type="text" id="searchInput" placeholder="Kërko pajisje...">
+
+                    <select id="filterCategory">
+                        <option value="">Të gjitha kategoritë</option>
+                    </select>
+
+                    <select id="filterStatus">
+                        <option value="">Të gjitha statuset</option>
+                        <option value="Ne perdorim">Në përdorim</option>
+                        <option value="Jashte perdorimit">Jashtë përdorimit</option>
+                        <option value="E demtuar">E dëmtuar</option>
+                    </select>
+
+                    <button id="showDeviceForm" class="admin-only">+ Shto pajisje</button>
+                </div>
+
+                <form id="deviceForm" class="admin-only" hidden>
+                    <h3>Regjistro pajisje të re</h3>
+
+                    <label for="deviceName">Emri i pajisjes:</label>
+                    <input type="text" id="deviceName" required>
+
+                    <label for="deviceCategory">Kategoria:</label>
+                    <select id="deviceCategory" required>
+                        <option value="">Zgjedh kategorinë</option>
+                    </select>
+
+                    <label for="serialNumber">Numri serik:</label>
+                    <input type="text" id="serialNumber" required>
+
+                    <label for="deviceStatus">Statusi:</label>
+                    <select id="deviceStatus" required>
+                        <option value="Ne perdorim">Në përdorim</option>
+                        <option value="Jashte perdorimit">Jashtë përdorimit</option>
+                        <option value="E demtuar">E dëmtuar</option>
+                    </select>
+
+                    <div class="form-buttons">
+                        <button type="submit">Ruaj pajisjen</button>
+                        <button type="button" id="cancelDeviceForm" class="cancel-btn">Anulo</button>
+                    </div>
+                </form>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Lista e pajisjeve</h3>
+                        <span id="inventoryCount">0 pajisje</span>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Emri</th>
+                                    <th>Kategoria</th>
+                                    <th>Numri serik</th>
+                                    <th>Statusi</th>
+                                    <th class="admin-only">Veprimet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deviceTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="categories">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ORGANIZIMI</p>
+                        <h2>Kategoritë</h2>
+                        <p class="subtitle">Menaxhimi i kategorive të pajisjeve.</p>
+                    </div>
+                </div>
+
+                <form id="categoryForm">
+                    <h3>Shto kategori të re</h3>
+
+                    <label for="categoryName">Emri i kategorisë:</label>
+                    <input type="text" id="categoryName" required>
+
+                    <label for="categoryDescription">Përshkrimi:</label>
+                    <input type="text" id="categoryDescription" required>
+
+                    <button type="submit">Shto kategori</button>
+                </form>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Lista e kategorive</h3>
+                    </div>
+                    <ul id="categoryList"></ul>
+                </div>
+            </section>
+
+            <section id="reports">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MIRËMBAJTJA</p>
+                        <h2>Raportimet e dëmtimeve</h2>
+                        <p class="subtitle">Raportimet për pajisjet e dëmtuara.</p>
+                    </div>
+                </div>
+
+                <form id="reportForm" class="report-form">
+                    <h3>Raporto dëmtim</h3>
+
+                    <label for="reportDevice">Pajisja:</label>
+                    <select id="reportDevice" required>
+                        <option value="">Zgjedh pajisjen</option>
+                    </select>
+
+                    <label for="damageDescription">Përshkrimi i dëmtimit:</label>
+                    <textarea id="damageDescription" required></textarea>
+
+                    <button type="submit">Dërgo raportimin</button>
+                </form>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Lista e raportimeve</h3>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Pajisja</th>
+                                    <th>Përdoruesi</th>
+                                    <th>Përshkrimi</th>
+                                    <th>Data</th>
+                                    <th>Statusi</th>
+                                    <th class="admin-only">Veprimet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="requests">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MENAXHIMI</p>
+                        <h2>Kërkesat për pajisje</h2>
+                        <p class="subtitle">Kërkesat për pajisje të laboratorit.</p>
+                    </div>
+                </div>
+
+                <form id="requestForm">
+                    <h3>Dërgo kërkesë të re</h3>
+
+                    <label for="requestDevice">Pajisja:</label>
+                    <select id="requestDevice" required>
+                        <option value="">Zgjedh pajisjen</option>
+                    </select>
+
+                    <label for="requestQuantity">Sasia:</label>
+                    <input type="number" id="requestQuantity" min="1" required>
+
+                    <label for="requestReason">Arsyeja e kërkesës:</label>
+                    <textarea id="requestReason" required></textarea>
+
+                    <button type="submit">Dërgo kërkesën</button>
+                </form>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Lista e kërkesave</h3>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Përdoruesi</th>
+                                    <th>Pajisja</th>
+                                    <th>Sasia</th>
+                                    <th>Arsyeja</th>
+                                    <th>Statusi</th>
+                                    <th class="admin-only">Veprimet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ADMINISTRIMI</p>
+                        <h2>Menaxhimi i përdoruesve</h2>
+                        <p class="subtitle">Regjistrimi dhe menaxhimi i përdoruesve.</p>
+                    </div>
+                </div>
+
+                <form id="userForm">
+                    <h3>Shto përdorues të ri</h3>
+
+                    <label for="firstName">Emri:</label>
+                    <input type="text" id="firstName" required>
+
+                    <label for="lastName">Mbiemri:</label>
+                    <input type="text" id="lastName" required>
+
+                    <label for="userEmail">Email:</label>
+                    <input type="email" id="userEmail" required>
+
+                    <label for="userPassword">Fjalëkalimi:</label>
+                    <input type="password" id="userPassword" required>
+
+                    <label for="userRoleSelect">Roli:</label>
+                    <select id="userRoleSelect" required>
+                        <option value="">Zgjedh rolin</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Mesimdhenes">Mësimdhënës</option>
+                        <option value="Drejtor">Drejtor</option>
+                    </select>
+
+                    <button type="submit">Shto përdorues</button>
+                </form>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Lista e përdoruesve</h3>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Emri</th>
+                                    <th>Mbiemri</th>
+                                    <th>Email</th>
+                                    <th>Roli</th>
+                                    <th class="admin-only">Veprimet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        GGLab - Gjin Gazulli | Projekti përfundimtar
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GGLab | Kyçja</title>
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>GGLab</h1>
+                <p>Gjin Gazulli Lab</p>
+            </div>
+
+            <div class="welcome">
+                <h2>Mirë se vini!</h2>
+                <p>Kyçuni në llogarinë tuaj për të vazhduar.</p>
+            </div>
+
+            <form id="loginForm">
+                <label for="email">Email adresa</label>
+                <input type="email" id="email" placeholder="Shkruani email adresën" required>
+
+                <label for="password">Fjalëkalimi</label>
+                <input type="password" id="password" placeholder="Shkruani fjalëkalimin" required>
+
+                <button type="submit">Kyçu në sistem</button>
+
+                <p id="errorMessage"></p>
+            </form>
+
+            <div class="login-footer">
+                <p>GGLab © 2026</p>
+                <span>Sistemi për menaxhimin e laboratorit TIK</span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
