@@ -1,0 +1,17 @@
+
+# Sistemi operativ
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Skedarët e përkohshëm
+*.log
+*.tmp
+*.bak
+
+# Skedarët me të dhëna sekrete
+.env
+.env.*
+
+# Skedarët e editorit
+.vscode/
