@@ -27,9 +27,10 @@ Për publikimin e projektit kam zgjedhur GitHub Pages, sepse mundëson publikimi
 
 ## 5. Mjediset (Environments)
 
-Për zhvillimin dhe publikimin e aplikacionit përdora dy mjedise:
+Për zhvillimin, testimin dhe publikimin e aplikacionit përdora tri mjedise:
 
 - **Mjedisi i zhvillimit (Development):** Visual Studio Code, ku shkrova dhe përmirësova kodin HTML, CSS dhe JavaScript.
+- **Mjedisi i testimit (Testing):** Shfletuesi Google Chrome, ku testova funksionalitetet, butonat, formularët dhe pamjen e aplikacionit për të identifikuar dhe korrigjuar gabimet.
 - **Mjedisi i publikimit (Production):** GitHub Pages, ku publikohet aplikacioni dhe mund të hapet përmes internetit.
 
 ## 6. Komponentët e serverit (Server Components)
